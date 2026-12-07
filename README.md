@@ -213,25 +213,25 @@ Historical Example 1 differences are attributed through controlled official data
 ```julia
 using MineralTrace
 
-study = load_discovery("examples/discovery.toml")
+study = load_discovery(example_path("discovery"))
 generated = generate_candidates(study)  # Enumerate without PHREEQC.
 result = discover_paths(study, PHREEQCConfig(); root="results")
 report_path = report(result)
 ```
 
-Use the cloned project environment (`julia --project=.`). This README does not assume General registration or availability through `Pkg.add("MineralTrace")`.
+Use the installed package or the cloned project environment (`julia --project=.`). PHREEQC environment variables must be set for the chemistry call. General registration is not yet available.
 
 ## Documentation
 
 [Model validation and applicability](docs/SCIENTIFIC_VALIDATION.md) covers profile matching, the evidence registry, audits and scientific limitations.
 
-The two READMEs cover the same starting workflow; most detailed guides are in Chinese; the scientific-validation guide is in English.
+The two READMEs cover the same starting workflow. Start with the [English package guide](docs/src/getting-started.md); older detailed workflow guides are mostly in Chinese.
 
 [Discovery](docs/DISCOVERY.md) · [Robustness](docs/ROBUSTNESS.md) · [Calcite endpoints](docs/CALCITE_ENDPOINT.md) · [Full reference](docs/REFERENCE.md) · [v0.7.0 results](data/validation/V070_STATUS.md) · [Release readiness](docs/RELEASING.md)
 
 ## Contributing and research use
 
-[Report a bug or propose an improvement](https://github.com/Nerolithos/PHREEQC-MineralTrace/issues). Reproducible TOML examples and independently documented experiments are particularly useful. Include units, fluid and gas boundaries, engine/database versions, measurement sources and reported uncertainties; preserve gaps rather than supplying typical values.
+[Report a bug or propose an improvement](https://github.com/Nerolithos/MineralTrace.jl/issues). Reproducible TOML examples and independently documented experiments are particularly useful. Include units, fluid and gas boundaries, engine/database versions, measurement sources and reported uncertainties; preserve gaps rather than supplying typical values.
 
 When sharing research results, record the repository commit, study configuration, PHREEQC version/database hash and original experimental or observational sources. [PHREEQC documentation](https://water.usgs.gov/water-resources/software/PHREEQC/documentation/phreeqc3-html/phreeqc3.htm) provides the underlying engine reference.
 

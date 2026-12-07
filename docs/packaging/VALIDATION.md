@@ -7,6 +7,7 @@ Local checks used Julia 1.10.10 on macOS ARM64 and an isolated Julia depot.
 | `Pkg.resolve(); Pkg.test()` | Passed: 546 assertions, 15 test sets |
 | Separate environment and empty-working-directory consumer smoke test | Passed |
 | `Pkg.add(url=...)` from a temporary Git source snapshot, followed by usage from an empty directory | Passed |
+| Published GitHub URL installation after repository rename and push | Passed |
 | Documenter build, doctests and executable example | Passed |
 | Real PHREEQC integration suite | Passed: 1,761 assertions, 33 test sets |
 | Cross-study Python checks | Passed: 8 tests |

@@ -210,25 +210,25 @@ MINERALTRACE_INTEGRATION=1 julia --project=. test/runtests.jl
 ```julia
 using MineralTrace
 
-study = load_discovery("examples/discovery.toml")
+study = load_discovery(example_path("discovery"))
 generated = generate_candidates(study)  # 只枚举，不调用 PHREEQC。
 result = discover_paths(study, PHREEQCConfig(); root="results")
 report_path = report(result)
 ```
 
-在克隆的项目环境中使用（`julia --project=.`）。本 README 不假设已经注册到 General，也不承诺 `Pkg.add("MineralTrace")` 可用。
+可使用已安装的包，或克隆后的项目环境（`julia --project=.`）。调用实际化学计算前请设置 PHREEQC 环境变量。目前尚未注册 General。
 
 ## 文档
 
 [科学验证与适用性说明](docs/SCIENTIFIC_VALIDATION.md)提供模型档案、证据登记、适用性匹配、审计与科学限制。导航
 
-中英文首页覆盖相同的起步流程；多数详细指南以中文提供，科学验证指南为英文。
+中英文首页覆盖相同的起步流程；新增[英文包使用指南](docs/src/getting-started.md)，早期详细工作流指南多数以中文提供。
 
 [候选发现](docs/DISCOVERY.md) · [稳健性](docs/ROBUSTNESS.md) · [方解石终点](docs/CALCITE_ENDPOINT.md) · [完整参考](docs/REFERENCE.md) · [v0.7.0 结果](data/validation/V070_STATUS.md) · [发布准备](docs/RELEASING.md)
 
 ## 参与贡献与科研使用
 
-欢迎[提交问题或改进建议](https://github.com/Nerolithos/PHREEQC-MineralTrace/issues)。可复现的 TOML 示例与独立实验资料尤其有帮助。请附单位、流体与气体边界、引擎／数据库版本、测量来源和已报告的不确定度；不要用典型值填补资料缺口。
+欢迎[提交问题或改进建议](https://github.com/Nerolithos/MineralTrace.jl/issues)。可复现的 TOML 示例与独立实验资料尤其有帮助。请附单位、流体与气体边界、引擎／数据库版本、测量来源和已报告的不确定度；不要用典型值填补资料缺口。
 
 分享研究结果时，请记录仓库提交、研究配置、PHREEQC 版本／数据库摘要及原始实验或观察来源。底层引擎资料见 [PHREEQC 手册](https://water.usgs.gov/water-resources/software/PHREEQC/documentation/phreeqc3-html/phreeqc3.htm)。
 
