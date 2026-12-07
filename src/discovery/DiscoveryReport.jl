@@ -18,6 +18,14 @@ function mechanism_name(sequence)
     join(labels," + ")
 end
 
+"""
+    report(result::DiscoveryResult) -> String
+
+Write standalone HTML, CSV/JSON/SVG and scientific diagnostics to the existing
+computed archive, returning its `report.html` path. All figures derive from the
+actual computed states; sampled classifications are not geological probabilities.
+Keep the complete archive for reproduction, not only its HTML file.
+"""
 function report(r::DiscoveryResult)
     dir=r.directory;d=r.study.spec
     write(joinpath(dir,"analysis.json"),replace(json_value(discovery_analysis(r)),dir=>"<study>")*"\n")

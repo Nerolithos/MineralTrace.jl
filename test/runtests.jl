@@ -1,4 +1,5 @@
 using Test, MineralTrace, TOML, SHA
+include("package_usage.jl")
 
 @testset "Formation events and evidence DAG" begin
     a = FormationEvent("F-I", "Fluorite")

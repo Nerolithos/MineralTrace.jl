@@ -1,0 +1,173 @@
+checking for a BSD-compatible install... /opt/homebrew/bin/ginstall -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /opt/homebrew/bin/gmkdir -p
+checking for gawk... no
+checking for mawk... no
+checking for nawk... no
+checking for awk... awk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking for g++... g++
+checking whether the C++ compiler works... yes
+checking for C++ compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C++ compiler... yes
+checking whether g++ accepts -g... yes
+checking for style of include used by make... GNU
+checking dependency style of g++... gcc3
+checking whether g++ supports C++11 features with -std=gnu++11... yes
+checking how to run the C++ preprocessor... g++ -std=gnu++11 -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking float.h usability... yes
+checking float.h presence... yes
+checking for float.h... yes
+checking limits.h usability... yes
+checking limits.h presence... yes
+checking for limits.h... yes
+checking for memory.h... (cached) yes
+checking stddef.h usability... yes
+checking stddef.h presence... yes
+checking for stddef.h... yes
+checking for stdlib.h... (cached) yes
+checking for size_t... yes
+checking for stdlib.h... (cached) yes
+checking for GNU libc compatible malloc... yes
+checking for stdlib.h... (cached) yes
+checking for GNU libc compatible realloc... yes
+checking for working strtod... yes
+checking for memmove... yes
+checking for memset... yes
+checking for strchr... yes
+checking for strcspn... yes
+checking for strtol... yes
+checking for floor... yes
+checking for pow... yes
+checking for sqrt... yes
+checking for isfinite... yes
+checking for finite... no
+checking for isnan... yes
+checking gmp.h usability... no
+checking gmp.h presence... no
+checking for gmp.h... no
+checking for __gmpz_init in -lgmp... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating database/Makefile
+config.status: creating doc/Makefile
+config.status: creating examples/Makefile
+config.status: creating src/Makefile
+config.status: creating test/Makefile
+config.status: executing depfiles commands
+Making all in database
+make[1]: Nothing to be done for `all'.
+Making all in doc
+make[1]: Nothing to be done for `all'.
+Making all in examples
+make[1]: Nothing to be done for `all'.
+Making all in src
+  CXX      basicsubs.o
+  CXX      advection.o
+  CXX      cl1.o
+  CXX      class_main.o
+  CXX      cvdense.o
+  CXX      cvode.o
+  CXX      cxxKinetics.o
+  CXX      cxxMix.o
+  CXX      dense.o
+  CXX      Dictionary.o
+  CXX      dumper.o
+  CXX      Exchange.o
+  CXX      ExchComp.o
+  CXX      GasComp.o
+  CXX      gases.o
+  CXX      GasPhase.o
+  CXX      input.o
+  CXX      integrate.o
+  CXX      inverse.o
+  CXX      ISolution.o
+  CXX      ISolutionComp.o
+  CXX      isotopes.o
+  CXX      kinetics.o
+  CXX      KineticsComp.o
+  CXX      mainsubs.o
+  CXX      model.o
+  CXX      NameDouble.o
+  CXX      NumKeyword.o
+  CXX      nvector.o
+  CXX      nvector_serial.o
+  CXX      parse.o
+  CXX      PBasic.o
+  CXX      phqalloc.o
+  CXX      Phreeqc.o
+  CXX      PHRQ_io_output.o
+  CXX      pitzer.o
+  CXX      pitzer_structures.o
+  CXX      PPassemblage.o
+  CXX      PPassemblageComp.o
+  CXX      prep.o
+  CXX      Pressure.o
+  CXX      print.o
+  CXX      Reaction.o
+  CXX      read.o
+  CXX      ReadClass.o
+  CXX      readtr.o
+  CXX      runner.o
+  CXX      SelectedOutput.o
+  CXX      Serializer.o
+  CXX      sit.o
+  CXX      smalldense.o
+  CXX      Solution.o
+  CXX      SolutionIsotope.o
+  CXX      spread.o
+  CXX      SS.o
+  CXX      SSassemblage.o
+  CXX      SScomp.o
+  CXX      step.o
+  CXX      StorageBin.o
+  CXX      StorageBinList.o
+  CXX      structures.o
+  CXX      sundialsmath.o
+  CXX      Surface.o
+  CXX      SurfaceCharge.o
+  CXX      SurfaceComp.o
+  CXX      System.o
+  CXX      tally.o
+  CXX      Temperature.o
+  CXX      tidy.o
+  CXX      transport.o
+  CXX      Use.o
+  CXX      UserPunch.o
+  CXX      utilities.o
+  CXX      common/Parser.o
+  CXX      common/PHRQ_base.o
+  CXX      common/PHRQ_io.o
+  CXX      common/Utils.o
+  CXX      PhreeqcKeywords/Keywords.o
+  CXXLD    phreeqc
+Making all in test
+make[1]: Nothing to be done for `all'.
+make[1]: Nothing to be done for `all-am'.
+{
+  "executable": "/private/tmp/mineraltrace-package-engine/bin/phreeqc",
+  "database": "/private/tmp/mineraltrace-package-engine/database/phreeqc.dat",
+  "source_url": "https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz",
+  "source_sha256": "b5c4a6dfea1a6bb6a3436857a50346bb943904a49582714494b4f1b1e54e64e1",
+  "database_sha256": "59373961d648dfbf68a40744060c1d64f57ecbec98f4f5fb89f3a1b4213ccd10",
+  "executable_sha256": "98cdabbdb97ece80ae77d9f66396c9937d84f460f9ca328e67617e42b24ee511",
+  "note": "Fresh build identity; not asserted identical to archived v0.8.1 executable"
+}

@@ -6,7 +6,9 @@
 </p>
 
 <p align="center">
-  <a href="Project.toml"><img src="https://img.shields.io/badge/source-v0.8.2-334155?style=flat-square" alt="Source version 0.8.2"></a>
+  <a href="https://github.com/Nerolithos/MineralTrace.jl/actions/workflows/CI.yml"><img src="https://github.com/Nerolithos/MineralTrace.jl/actions/workflows/CI.yml/badge.svg" alt="Package CI status"></a>
+  <a href="docs/src/index.md"><img src="https://img.shields.io/badge/docs-Documenter-blue" alt="Documenter documentation source"></a>
+  <a href="Project.toml"><img src="https://img.shields.io/badge/source-v0.8.3--DEV-334155?style=flat-square" alt="Development source version 0.8.3-DEV"></a>
   <a href="https://julialang.org/downloads/"><img src="https://img.shields.io/badge/Julia-1.10%2B-9558B2?style=flat-square&amp;logo=julia&amp;logoColor=white" alt="Julia 1.10 or later"></a>
   <a href="https://www.usgs.gov/software/phreeqc-version-3"><img src="https://img.shields.io/badge/PHREEQC-3_CLI-1976A3?style=flat-square" alt="PHREEQC 3 CLI"></a>
   <a href="examples/discovery.toml"><img src="https://img.shields.io/badge/TOML-configuration-9C4121?style=flat-square&amp;logo=toml&amp;logoColor=white" alt="TOML configuration"></a>
@@ -63,13 +65,42 @@ Fluid + ranges + evidence → Candidate mechanisms → PHREEQC reactions → Con
 
 **Actual calculation, synthetic study.** This slice fixes the environmental sequence and all other inputs. Dots are calculated points; grey crosses and the space between samples are uncomputed. Colors classify an equilibrium-reaction surrogate, not observed mineral chronology. [Figure provenance](docs/assets/readme/README.md) · [Sensitivity workflow](docs/ROBUSTNESS.md).
 
+## Install as a Julia package
+
+The package/import name is `MineralTrace`; the repository name is `MineralTrace.jl`.
+General registration is not claimed. Install by URL until a registered release exists:
+
+```julia
+using Pkg
+Pkg.add(url="https://github.com/Nerolithos/MineralTrace.jl")
+using MineralTrace
+
+study = load_discovery(example_path("discovery"))
+length(generate_candidates(study).candidates)  # 210; enumeration, not a chemistry run
+```
+
+No PHREEQC installation is needed for this first example. For actual reactions,
+install the engine separately and select its database explicitly:
+
+```julia
+config = PHREEQCConfig(executable="/absolute/path/to/phreeqc",
+                       database="/absolute/path/to/phreeqc.dat")
+result = discover_paths(study, config; root="my-results")
+report(result)
+```
+
+The example is synthetic. Copy installed example files to your own study directory
+before editing. [Package documentation](docs/src/index.md) · [Contributing](CONTRIBUTING.md) · [Community conventions and registration readiness](docs/PACKAGE_CONVENTIONS.md).
+
+The checkout workflow below is for the CLI, local workbench and contributors.
+
 ## Quickstart
 
 **Prerequisites:** Git, [Julia 1.10+](https://julialang.org/downloads/), and the [PHREEQC 3 CLI with its database](https://www.usgs.gov/software/phreeqc-version-3). The Julia package uses only standard libraries; install PHREEQC separately.
 
 ```sh
-git clone https://github.com/Nerolithos/PHREEQC-MineralTrace.git
-cd PHREEQC-MineralTrace
+git clone https://github.com/Nerolithos/MineralTrace.jl.git
+cd MineralTrace.jl
 
 # Replace both paths with your installed files.
 export PHREEQC_EXECUTABLE=/absolute/path/to/phreeqc

@@ -8,12 +8,28 @@ end
 Base.showerror(io::IO, e::DependencyError) = print(io, e.message)
 Base.showerror(io::IO, e::CalculationError) = print(io, e.message, "; archived at ", e.directory)
 
+"""
+    PHREEQCConfig(; executable, database, timeout_seconds=60.0)
+
+Configure a separately installed PHREEQC CLI and an explicit database. Defaults read
+`PHREEQC_EXECUTABLE` (or `"phreeqc"`) and `PHREEQC_DATABASE` (or an empty string).
+Construction/loading does not download or launch an engine. Call
+[`environment_check`](@ref) before executing chemistry. Historical frozen
+reproduction requires its exact engine and database fingerprints.
+"""
 Base.@kwdef struct PHREEQCConfig
     executable::String = get(ENV, "PHREEQC_EXECUTABLE", "phreeqc")
     database::String = get(ENV, "PHREEQC_DATABASE", "")
     timeout_seconds::Float64 = 60.0
 end
 
+"""
+    environment_check(config::PHREEQCConfig)
+
+Validate the external executable, database path and positive timeout, returning
+absolute paths and the database SHA-256. This checks dependencies, not scientific
+applicability or empirical validity. Missing dependencies raise `DependencyError`.
+"""
 function environment_check(c::PHREEQCConfig)
     exe = Sys.which(c.executable)
     isnothing(exe) && throw(DependencyError("PHREEQC CLI missing: $(c.executable). See README installation instructions; no fallback engine is used."))

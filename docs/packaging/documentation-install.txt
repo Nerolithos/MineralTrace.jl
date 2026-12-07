@@ -1,0 +1,124 @@
+   Resolving package versions...
+   Installed OpenSSL_jll ───────────── v3.5.10+0
+   Installed RegistryInstances ─────── v0.1.0
+   Installed Expat_jll ─────────────── v2.11.0+0
+   Installed Preferences ───────────── v1.6.1
+   Installed MarkdownAST ───────────── v0.1.3
+   Installed Parsers ───────────────── v3.0.6
+   Installed JSON ──────────────────── v1.13.4
+   Installed JLLWrappers ───────────── v1.8.0
+   Installed Git_jll ───────────────── v2.56.0+0
+   Installed SimpleImageMetadata ───── v0.1.0
+   Installed IOCapture ─────────────── v1.0.0
+   Installed PrecompileTools ───────── v1.2.1
+   Installed Documenter ────────────── v1.20.0
+   Installed LazyJLLWrappers ───────── v1.2.7
+   Installed Libiconv_jll ──────────── v1.18.1
+   Installed AbstractTrees ─────────── v0.4.5
+   Installed OpenSSH_jll ───────────── v10.6.2+0
+   Installed TranscodingStreams ────── v0.11.3
+   Installed Git_LFS_jll ───────────── v3.8.1+0
+   Installed CodecZlib ─────────────── v0.7.9
+   Installed Git ───────────────────── v1.6.0
+   Installed LazilyInitializedFields ─ v1.3.0
+   Installed StructUtils ───────────── v2.12.1
+   Installed DocStringExtensions ───── v0.10.2
+   Installed ANSIColoredPrinters ───── v0.0.1
+    Updating `~/Documents/GitHub/PHREEQC-MineralTrace/docs/Project.toml`
+  [e30172f5] + Documenter v1.20.0
+  [4155db2b] + MineralTrace v0.8.3-DEV `~/Documents/GitHub/PHREEQC-MineralTrace`
+    Updating `~/Documents/GitHub/PHREEQC-MineralTrace/docs/Manifest.toml`
+  [a4c015fc] + ANSIColoredPrinters v0.0.1
+  [1520ce14] + AbstractTrees v0.4.5
+  [944b1d66] + CodecZlib v0.7.9
+  [ffbed154] + DocStringExtensions v0.10.2
+  [e30172f5] + Documenter v1.20.0
+  [d7ba0133] + Git v1.6.0
+  [b5f81e59] + IOCapture v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.13.4
+  [0e77f7df] + LazilyInitializedFields v1.3.0
+  [21706172] + LazyJLLWrappers v1.2.7
+  [d0879d2d] + MarkdownAST v0.1.3
+  [4155db2b] + MineralTrace v0.8.3-DEV `~/Documents/GitHub/PHREEQC-MineralTrace`
+  [69de0a69] + Parsers v3.0.6
+⌅ [aea7be01] + PrecompileTools v1.2.1
+  [21216c6a] + Preferences v1.6.1
+  [2792f1a3] + RegistryInstances v0.1.0
+  [67d14529] + SimpleImageMetadata v0.1.0
+  [ec057cc2] + StructUtils v2.12.1
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [2e619515] + Expat_jll v2.11.0+0
+  [020c3dae] + Git_LFS_jll v3.8.1+0
+  [f8c6e375] + Git_jll v2.56.0+0
+  [94ce4f54] + Libiconv_jll v1.18.1
+  [9bd350c2] + OpenSSH_jll v10.6.2+0
+  [458c3c95] + OpenSSL_jll v3.5.10+0
+  [0dad84c5] + ArgTools v1.1.1
+  [56f22d72] + Artifacts
+  [2a0f44e3] + Base64
+  [ade2ca70] + Dates
+  [f43a241f] + Downloads v1.6.0
+  [7b1f6079] + FileWatching
+  [b77e0a4c] + InteractiveUtils
+  [b27032c2] + LibCURL v0.6.4
+  [76f85450] + LibGit2
+  [8f399da3] + Libdl
+  [56ddb016] + Logging
+  [d6f4376e] + Markdown
+  [ca575930] + NetworkOptions v1.2.0
+  [44cfe95a] + Pkg v1.10.0
+  [de0858da] + Printf
+  [3fa0cd96] + REPL
+  [9a3f8284] + Random
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization
+  [6462fe0b] + Sockets
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] + Test
+  [cf7118a7] + UUIDs
+  [4ec0a83e] + Unicode
+  [deac9b47] + LibCURL_jll v8.4.0+0
+  [e37daf67] + LibGit2_jll v1.6.4+0
+  [29816b5a] + LibSSH2_jll v1.11.0+1
+  [c8ffd9c3] + MbedTLS_jll v2.28.2+1
+  [14a3606d] + MozillaCACerts_jll v2023.1.10
+  [efcefdf7] + PCRE2_jll v10.42.0+1
+  [83775a58] + Zlib_jll v1.2.13+1
+  [8e850ede] + nghttp2_jll v1.52.0+1
+  [3f19e933] + p7zip_jll v17.4.0+2
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+    568.9 ms  ✓ LazilyInitializedFields
+    574.2 ms  ✓ SimpleImageMetadata
+    568.5 ms  ✓ Zlib_jll
+    689.0 ms  ✓ IOCapture
+    581.0 ms  ✓ ANSIColoredPrinters
+    418.0 ms  ✓ PCRE2_jll
+    569.3 ms  ✓ TranscodingStreams
+    620.4 ms  ✓ Preferences
+   1257.2 ms  ✓ StructUtils
+   1435.1 ms  ✓ MineralTrace
+    887.7 ms  ✓ RegistryInstances
+    502.5 ms  ✓ AbstractTrees
+    744.3 ms  ✓ DocStringExtensions
+    909.6 ms  ✓ PrecompileTools
+    756.3 ms  ✓ JLLWrappers
+    749.0 ms  ✓ LazyJLLWrappers
+    964.6 ms  ✓ StructUtils → StructUtilsLazilyInitializedFieldsExt
+   2024.0 ms  ✓ Test
+   1549.5 ms  ✓ CodecZlib
+   1279.1 ms  ✓ MarkdownAST
+    898.1 ms  ✓ Git_LFS_jll
+   1159.9 ms  ✓ Expat_jll
+   1182.6 ms  ✓ OpenSSL_jll
+   1368.5 ms  ✓ Libiconv_jll
+   2037.0 ms  ✓ OpenSSH_jll
+   2839.3 ms  ✓ Git_jll
+   1203.8 ms  ✓ Git
+  12048.5 ms  ✓ Parsers
+   9588.0 ms  ✓ JSON
+    679.5 ms  ✓ JSON → JSONSerializationExt
+  16286.7 ms  ✓ Documenter
+  31 dependencies successfully precompiled in 41 seconds

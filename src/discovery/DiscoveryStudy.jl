@@ -67,6 +67,13 @@ struct DiscoveryStudy
         new(d)
     end
 end
+"""
+    load_discovery(path::AbstractString) -> DiscoveryStudy
+
+Read and validate an explicit discovery TOML. No PHREEQC call, concentration repair
+or hidden mineral activation is performed. Bundled synthetic studies can be located
+with [`example_path`](@ref).
+"""
 load_discovery(path::AbstractString)=DiscoveryStudy(TOML.parsefile(path))
 
 function discovery_recipe(s::DiscoveryStudy,coordinates)

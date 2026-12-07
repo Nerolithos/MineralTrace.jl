@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the exact MineralTrace version and source commit used in your research."
+type: software
+title: "MineralTrace.jl: Reproducible mineral–fluid mechanism screening"
+authors:
+  - family-names: "ZHU"
+    given-names: "Andyson (Ji'an)"
+repository-code: "https://github.com/Nerolithos/MineralTrace.jl"
+url: "https://github.com/Nerolithos/MineralTrace.jl"
+license: MIT
+keywords:
+  - geochemistry
+  - PHREEQC
+  - Julia
+  - reproducibility
+  - calcite
+  - fluorite

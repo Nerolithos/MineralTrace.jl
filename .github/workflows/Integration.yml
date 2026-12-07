@@ -1,0 +1,33 @@
+name: PHREEQC integration
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.10'
+      - uses: julia-actions/cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build checksum-locked official PHREEQC source and database
+        run: python3 scripts/install_reference_engine.py --prefix "$RUNNER_TEMP/phreeqc" --cache "$RUNNER_TEMP/phreeqc-cache"
+      - name: Actual-engine integration (not experimental certification)
+        env:
+          PHREEQC_EXECUTABLE: ${{ runner.temp }}/phreeqc/bin/phreeqc
+          PHREEQC_DATABASE: ${{ runner.temp }}/phreeqc/database/phreeqc.dat
+          MINERALTRACE_INTEGRATION: '1'
+        run: julia --project=. -e 'using Pkg; Pkg.resolve(); Pkg.instantiate(); include("test/runtests.jl")'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-build-identity
+          path: ${{ runner.temp }}/phreeqc/BUILD_PROVENANCE.json

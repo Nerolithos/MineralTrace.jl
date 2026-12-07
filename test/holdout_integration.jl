@@ -1,7 +1,18 @@
 include(joinpath(@__DIR__,"../scripts/validate_holdout.jl"))
 @testset "Pre-prediction freeze prevents data/model drift without fitting" begin
     project=joinpath(dirname(@__DIR__),"data/validation/frozen-v081");config=PHREEQCConfig()
-    receipt=verify_holdout_freeze(project,config)
+    receipt=TOML.parsefile(joinpath(project,"data/validation/holdout-ferreira-2025/FREEZE.toml"))
+    # A new platform/compiler build is not the archived executable. Keep the original
+    # receipt and guard unchanged, test rejection, and independently check its source.
+    exact_binary = bytes2hex(sha256(read(environment_check(config).executable))) == receipt["executable_sha256"]
+    if exact_binary
+        @test verify_holdout_freeze(project,config) == receipt
+    else
+        @test_throws ErrorException verify_holdout_freeze(project,config)
+        @info "Exact frozen endpoint rerun NOT performed: fresh binary differs; historical guard rejection verified"
+    end
+    @test all(bytes2hex(sha256(read(joinpath(project,file)))) == expected for (file,expected) in receipt["files_sha256"])
+    @test environment_check(config).database_sha256 == receipt["database_sha256"]
     @test receipt["frozen_before_first_prediction"]
     @test receipt["holdout_qualification"]=="database_calibration_independence_UNKNOWN"
     rows=[split(line,',') for line in readlines(joinpath(project,"data/validation/holdout-ferreira-2025/observations.csv"))[2:end]]

@@ -99,6 +99,19 @@ function sensitivity_comparisons(s,candidates,membership)
     result
 end
 
+"""
+    discover_paths(study::DiscoveryStudy, config=PHREEQCConfig(); root="results",
+                   profile_id="discovery-cafc-386", progress=(done,total,path)->nothing)
+
+Execute every generated discrete environmental candidate through the actual PHREEQC
+engine, checking accounting and preserving its raw state/provenance archive under
+`root`. The optional callback reports completed candidates; it does not change
+chemistry. Returns `DiscoveryResult`; call [`report`](@ref) to write the report.
+
+Outcomes describe conditional equilibrium-reaction surrogate compatibility. Actual
+crystallization chronology remains undetermined; no current profile qualifies a
+strict independently validated path.
+"""
 function discover_paths(s::DiscoveryStudy,c::PHREEQCConfig=PHREEQCConfig();root="results",profile_id="discovery-cafc-386",progress=(completed,total,directory)->nothing)
     registry=load_evidence_registry();profiles=load_model_profiles(;registry)
     haskey(profiles,profile_id) || throw(ArgumentError("Unknown model profile: $profile_id"))

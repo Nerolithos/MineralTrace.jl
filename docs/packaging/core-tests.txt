@@ -1,0 +1,62 @@
+Precompiling packages...
+   1673.3 ms  ✓ MineralTrace
+   1773.4 ms  ✓ Test
+  2 dependencies successfully precompiled in 2 seconds
+  No Changes to `~/Documents/GitHub/PHREEQC-MineralTrace/Project.toml`
+  No Changes to `~/Documents/GitHub/PHREEQC-MineralTrace/Manifest.toml`
+  Installing known registries into `/tmp/mineraltrace-package-depot`
+       Added `General` registry to /tmp/mineraltrace-package-depot/registries
+     Testing MineralTrace
+      Status `/private/var/folders/y_/gyrmxq05195gztwkv3bn3srw0000gp/T/jl_kS9OnE/Project.toml`
+  [4155db2b] MineralTrace v0.8.3-DEV `~/Documents/GitHub/PHREEQC-MineralTrace`
+  [ade2ca70] Dates
+  [ea8e919c] SHA v0.7.0
+  [fa267f1f] TOML v1.0.3
+  [8dfed614] Test
+      Status `/private/var/folders/y_/gyrmxq05195gztwkv3bn3srw0000gp/T/jl_kS9OnE/Manifest.toml`
+  [4155db2b] MineralTrace v0.8.3-DEV `~/Documents/GitHub/PHREEQC-MineralTrace`
+  [2a0f44e3] Base64
+  [ade2ca70] Dates
+  [b77e0a4c] InteractiveUtils
+  [56ddb016] Logging
+  [d6f4376e] Markdown
+  [de0858da] Printf
+  [9a3f8284] Random
+  [ea8e919c] SHA v0.7.0
+  [9e88b42a] Serialization
+  [fa267f1f] TOML v1.0.3
+  [8dfed614] Test
+  [4ec0a83e] Unicode
+     Testing Running tests...
+[ Info: Real PHREEQC integration NOT RUN. Set MINERALTRACE_INTEGRATION=1 and configure executable/database.
+Test Summary:                                                    | Pass  Total  Time
+Installed package examples work outside the repository directory |   10     10  8.6s
+Test Summary:                     | Pass  Total  Time
+Formation events and evidence DAG |   13     13  0.2s
+Test Summary:                       | Pass  Total  Time
+Input units and dependency failures |    8      8  0.1s
+Test Summary:                                         | Pass  Total  Time
+Selected output integrity (synthetic parser fixtures) |    8      8  0.1s
+Test Summary:                             | Pass  Total  Time
+Study configuration and SI mask semantics |   19     19  0.4s
+Test Summary:                                    | Pass  Total  Time
+Charge-equivalent arithmetic and evidence schema |   18     18  0.2s
+Test Summary:                                             | Pass  Total  Time
+Separate quality gates, contribution and missing evidence |   29     29  1.5s
+Test Summary:                                            | Pass  Total  Time
+Charge semantics and controlled-process input validation |   28     28  0.2s
+Test Summary:                               | Pass  Total  Time
+Explicit pathway schema and evidence levels |   13     13  0.4s
+Test Summary:                                        | Pass  Total  Time
+Evidence-independent bounded environmental discovery |  317    317  0.5s
+Test Summary:                                                                        | Pass  Total  Time
+Screening surrogate does not certify crystallization time (synthetic logic fixtures) |   20     20  0.4s
+Test Summary:                                     | Pass  Total  Time
+Robustness plans and explicit endpoint boundaries |   12     12  0.4s
+Test Summary:                                                         | Pass  Total  Time
+Nonordinal profile scope, evidence independence and database coverage |   31     31  1.4s
+Test Summary:                                                         | Pass  Total  Time
+Cross-study annotation preserves independent applicability dimensions |    8      8  0.1s
+Test Summary:                                         | Pass  Total  Time
+CLI failure archives (process fixtures, no chemistry) |   12     12  1.0s
+     Testing MineralTrace tests passed 

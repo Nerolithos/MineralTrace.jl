@@ -3,3 +3,5 @@
 /workbench/node_modules/
 /workbench/dist/
 __pycache__/
+/docs/build/
+/docs/Manifest.toml

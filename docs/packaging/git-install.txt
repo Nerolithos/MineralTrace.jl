@@ -1,0 +1,21 @@
+Pkg.add Git-source installation passed
+  Activating new project at `/var/folders/y_/gyrmxq05195gztwkv3bn3srw0000gp/T/jl_SqAHO5`
+     Cloning git-repo `file:///tmp/mineraltrace-package-git-source`
+    Updating git-repo `file:///tmp/mineraltrace-package-git-source`
+┌ Warning: could not download https://pkg.julialang.org/registries
+│   exception = RequestError: Could not resolve host: pkg.julialang.org while requesting https://pkg.julialang.org/registries
+└ @ Pkg.Registry /private/tmp/mineraltrace-package-tools/julia-1.10.10/share/julia/stdlib/v1.10/Pkg/src/Registry/Registry.jl:69
+    Updating registry at `/tmp/mineraltrace-package-depot/registries/General.toml`
+   Resolving package versions...
+    Updating `/private/var/folders/y_/gyrmxq05195gztwkv3bn3srw0000gp/T/jl_SqAHO5/Project.toml`
+  [4155db2b] + MineralTrace v0.8.3-DEV `file:///tmp/mineraltrace-package-git-source#master`
+    Updating `/private/var/folders/y_/gyrmxq05195gztwkv3bn3srw0000gp/T/jl_SqAHO5/Manifest.toml`
+  [4155db2b] + MineralTrace v0.8.3-DEV `file:///tmp/mineraltrace-package-git-source#master`
+  [ade2ca70] + Dates
+  [de0858da] + Printf
+  [ea8e919c] + SHA v0.7.0
+  [fa267f1f] + TOML v1.0.3
+  [4ec0a83e] + Unicode
+Precompiling packages...
+   1236.5 ms  ✓ MineralTrace
+  1 dependency successfully precompiled in 2 seconds

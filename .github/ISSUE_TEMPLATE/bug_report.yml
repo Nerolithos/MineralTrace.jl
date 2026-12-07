@@ -1,0 +1,29 @@
+name: Reproducible problem
+description: Report a reproducible package or scientific workflow problem
+labels: []
+body:
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Which layer is affected?
+      options:
+        - Installation / package loading
+        - PHREEQC engine or database
+        - Chemical accounting
+        - Experimental comparison / applicability
+        - Candidate screening / evidence semantics
+        - Workbench / export
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal example and observed versus expected behavior
+      description: Include explicit units and whether inputs are measured or assumed. Remove private information.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Environment and model identity
+      description: Julia/package/PHREEQC versions, OS, database name and SHA-256 if available. Do not upload executables or secrets.

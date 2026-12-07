@@ -6,7 +6,9 @@
 </p>
 
 <p align="center">
-  <a href="Project.toml"><img src="https://img.shields.io/badge/source-v0.8.2-334155?style=flat-square" alt="源码版本 0.8.2"></a>
+  <a href="https://github.com/Nerolithos/MineralTrace.jl/actions/workflows/CI.yml"><img src="https://github.com/Nerolithos/MineralTrace.jl/actions/workflows/CI.yml/badge.svg" alt="Package CI status"></a>
+  <a href="docs/src/index.md"><img src="https://img.shields.io/badge/docs-Documenter-blue" alt="Documenter documentation source"></a>
+  <a href="Project.toml"><img src="https://img.shields.io/badge/source-v0.8.3--DEV-334155?style=flat-square" alt="开发源码版本 0.8.3-DEV"></a>
   <a href="https://julialang.org/downloads/"><img src="https://img.shields.io/badge/Julia-1.10%2B-9558B2?style=flat-square&amp;logo=julia&amp;logoColor=white" alt="Julia 1.10 及以上"></a>
   <a href="https://www.usgs.gov/software/phreeqc-version-3"><img src="https://img.shields.io/badge/PHREEQC-3_CLI-1976A3?style=flat-square" alt="PHREEQC 3 命令行引擎"></a>
   <a href="examples/discovery.toml"><img src="https://img.shields.io/badge/TOML-configuration-9C4121?style=flat-square&amp;logo=toml&amp;logoColor=white" alt="TOML 配置"></a>
@@ -63,13 +65,39 @@ MineralTrace 帮助矿物学与水溶液地球化学研究者，在有界的 **F
 
 **真实计算，合成研究案例。** 这张切片固定了环境序列和其他全部输入。圆点为实算结果；灰色叉号及点间空间均未计算。颜色对应平衡反应代理分类，不是观测到的矿物形成顺序。[图示来源](docs/assets/readme/README.md) · [敏感性流程](docs/ROBUSTNESS.md)。
 
+## Julia 包安装与最小示例
+
+包名／导入名是 `MineralTrace`；仓库名是 `MineralTrace.jl`，包名本身不带 `.jl`。当前尚未宣称已注册 General，请先按 URL 安装：
+
+```julia
+using Pkg
+Pkg.add(url="https://github.com/Nerolithos/MineralTrace.jl")
+using MineralTrace
+
+study = load_discovery(example_path("discovery"))
+length(generate_candidates(study).candidates)  # 210；仅生成，尚未执行化学计算
+```
+
+以上步骤不需要 PHREEQC。实际反应需要单独安装引擎并明确指定数据库：
+
+```julia
+config = PHREEQCConfig(executable="/absolute/path/to/phreeqc",
+                       database="/absolute/path/to/phreeqc.dat")
+result = discover_paths(study, config; root="my-results")
+report(result)
+```
+
+示例是假设性的合成案例。不要修改已安装包内的示例文件，先复制到自己的研究目录。[英文包文档](docs/src/index.md) · [贡献指南](CONTRIBUTING.md) · [社区规范与注册准备](docs/PACKAGE_CONVENTIONS.md)。
+
+以下克隆方式用于 CLI、本地工作台和贡献开发。
+
 ## 快速开始
 
 **需要：** Git、[Julia 1.10+](https://julialang.org/downloads/)，以及 [PHREEQC 3 CLI 和配套数据库](https://www.usgs.gov/software/phreeqc-version-3)。Julia 部分仅依赖标准库，PHREEQC 需要单独安装。
 
 ```sh
-git clone https://github.com/Nerolithos/PHREEQC-MineralTrace.git
-cd PHREEQC-MineralTrace
+git clone https://github.com/Nerolithos/MineralTrace.jl.git
+cd MineralTrace.jl
 
 # 替换为本机已安装文件的实际路径。
 export PHREEQC_EXECUTABLE=/absolute/path/to/phreeqc

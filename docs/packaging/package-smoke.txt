@@ -1,0 +1,12 @@
+Installed package smoke test passed
+  Activating new project at `/var/folders/y_/gyrmxq05195gztwkv3bn3srw0000gp/T/jl_42Z380`
+   Resolving package versions...
+    Updating `/private/var/folders/y_/gyrmxq05195gztwkv3bn3srw0000gp/T/jl_42Z380/Project.toml`
+  [4155db2b] + MineralTrace v0.8.3-DEV `~/Documents/GitHub/PHREEQC-MineralTrace`
+    Updating `/private/var/folders/y_/gyrmxq05195gztwkv3bn3srw0000gp/T/jl_42Z380/Manifest.toml`
+  [4155db2b] + MineralTrace v0.8.3-DEV `~/Documents/GitHub/PHREEQC-MineralTrace`
+  [ade2ca70] + Dates
+  [de0858da] + Printf
+  [ea8e919c] + SHA v0.7.0
+  [fa267f1f] + TOML v1.0.3
+  [4ec0a83e] + Unicode

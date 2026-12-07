@@ -1,5 +1,15 @@
+"""
+    MineralTrace
+
+Reproducible, PHREEQC-backed mineral–fluid mechanism screening for a bounded
+Fluorite–Calcite system. Generate explicit environmental candidates, check chemical
+accounting and compare sourced evidence while preserving unknowns. Equilibrium
+compatibility does not establish actual crystallization order or geological ages.
+"""
 module MineralTrace
 using Dates, SHA, TOML
+include("Examples.jl")
+export available_examples, example_path
 include("models/FormationEvent.jl")
 include("paragenesis/EvidenceGraph.jl")
 include("thermodynamics/PHREEQCAdapter.jl")
